@@ -1,0 +1,9 @@
+{
+  "name": "attendance-notifier-lambda",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.758.0",
+    "mysql2": "^3.12.0"
+  }
+}

@@ -1,0 +1,4 @@
+import { useEffect,useState } from 'react';
+import { BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer } from 'recharts';
+import api from '../services/api'; import Card from '../components/Card';
+export default function AdminDashboard(){const [d,setD]=useState({deptCounts:[]});useEffect(()=>{api.get('/admin/dashboard').then(r=>setD(r.data))},[]);return <main className="content"><div className="top"><h1>Admin Dashboard</h1></div><div className="grid"><Card title="Students" value={d.students||0}/><Card title="Staff" value={d.staff||0}/><Card title="Departments" value={d.departments||0}/></div><div className="card" style={{marginTop:20}}><h3>Department Students Chart</h3><ResponsiveContainer width="100%" height={300}><BarChart data={d.deptCounts}><XAxis dataKey="name"/><YAxis/><Tooltip/><Bar dataKey="total"/></BarChart></ResponsiveContainer></div></main>}

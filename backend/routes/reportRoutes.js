@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/reportController');
+const { verifyToken, allowRoles } = require('../middleware/authMiddleware');
+router.use(verifyToken);
+router.get('/overall', allowRoles('admin'), c.overallReport);
+router.get('/daily', allowRoles('admin'), c.dailyReport);
+router.get('/pdf', allowRoles('admin'), c.generatePdfReport);
+router.post('/upload-s3', allowRoles('admin'), c.generateAndUploadS3);
+router.get('/list', allowRoles('admin'), c.listReports);
+module.exports = router;

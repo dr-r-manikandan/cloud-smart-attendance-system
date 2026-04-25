@@ -1,0 +1,2 @@
+import { useEffect,useState } from 'react'; import api from '../services/api'; import Card from '../components/Card';
+export default function StaffDashboard(){const [d,setD]=useState({});useEffect(()=>{api.get('/staff/dashboard').then(r=>setD(r.data))},[]);return <main className="content"><h1>Staff Dashboard</h1><div className="grid"><Card title="My Department Students" value={d.departmentStudents||0}/><Card title="Below 75%" value={d.lowAttendance||0}/></div></main>}

@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react'; import api from '../services/api';
+export default function Profile(){const [p,setP]=useState({});useEffect(()=>{api.get('/student/profile').then(r=>setP(r.data))},[]);return <main className="content"><h1>My Profile</h1><div className="card"><p><b>Name:</b> {p.name}</p><p><b>Roll:</b> {p.roll_no}</p><p><b>Department:</b> {p.department_name}</p><p><b>Year:</b> {p.year}</p><p><b>Section:</b> {p.section}</p><p><b>Email:</b> {p.student_email}</p></div></main>}
